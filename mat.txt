@@ -1,0 +1,239 @@
+# ============================================
+# TEASHIRE CAFE MATPLOTLIB CHARTS
+# ============================================
+
+import matplotlib.pyplot as plt
+
+# ============================================
+# DATA
+# ============================================
+
+products = [
+    "Java Chip Frappe",
+    "Caramel Macchiato",
+    "Macadamia Frappe",
+    "Chocolate Frappe",
+    "Milk Tea",
+    "Thai Tea",
+    "Matcha Latte",
+    "Americano"
+]
+
+sales = [120, 150, 90, 180, 200, 170, 160, 110]
+
+ratings = [4.5, 4.8, 4.1, 4.9, 5.0, 4.7, 4.6, 4.2]
+
+foods = [
+    "Cheesecake",
+    "Croissant",
+    "Egg Sandwich",
+    "Cookies",
+    "Pasta",
+    "Muffin",
+    "French Fries"
+]
+
+food_sales = [80, 60, 70, 50, 100, 40, 90]
+
+# ============================================
+# A. LINE CHART
+# ============================================
+
+plt.figure(figsize=(8,5))
+
+plt.plot(products, sales,
+         marker='o',
+         color='green',
+         linewidth=3)
+
+plt.title("Teashire Cafe - Drink Sales (Line Chart)")
+plt.xlabel("Products")
+plt.ylabel("Sales")
+
+plt.xticks(rotation=45)
+
+plt.grid(True)
+
+plt.show()
+
+# ============================================
+# B. BAR CHART
+# ============================================
+
+plt.figure(figsize=(8,5))
+
+plt.bar(foods, food_sales,
+        color='orange')
+
+plt.title("Teashire Cafe - Food Sales (Bar Chart)")
+plt.xlabel("Food Items")
+plt.ylabel("Sales")
+
+plt.xticks(rotation=45)
+
+plt.show()
+
+# ============================================
+# C. SCATTER PLOT
+# ============================================
+
+plt.figure(figsize=(7,5))
+
+plt.scatter(sales,
+            ratings,
+            color='red',
+            s=100)
+
+plt.title("Sales vs Ratings (Scatter Plot)")
+plt.xlabel("Sales")
+plt.ylabel("Ratings")
+
+plt.grid(True)
+
+plt.show()
+
+# ============================================
+# D. HISTOGRAM
+# ============================================
+
+plt.figure(figsize=(7,5))
+
+plt.hist(sales,
+         bins=5,
+         color='purple',
+         edgecolor='black')
+
+plt.title("Sales Distribution (Histogram)")
+plt.xlabel("Sales")
+plt.ylabel("Frequency")
+
+plt.show()
+
+# ============================================
+# E. BOX PLOT
+# ============================================
+
+plt.figure(figsize=(6,5))
+
+plt.boxplot(sales)
+
+plt.title("Sales Box Plot")
+
+plt.ylabel("Sales")
+
+plt.show()
+
+# ============================================
+# F. SUBPLOT 2x2
+# ============================================
+
+plt.figure(figsize=(10,8))
+
+# 1
+plt.subplot(2,2,1)
+
+plt.plot(products, sales,
+         marker='o',
+         color='blue')
+
+plt.title("Line Chart")
+
+plt.xticks(rotation=45)
+
+# 2
+plt.subplot(2,2,2)
+
+plt.bar(products, sales,
+        color='green')
+
+plt.title("Bar Chart")
+
+plt.xticks(rotation=45)
+
+# 3
+plt.subplot(2,2,3)
+
+plt.scatter(sales, ratings,
+            color='red')
+
+plt.title("Scatter Plot")
+
+# 4
+plt.subplot(2,2,4)
+
+plt.hist(sales,
+         color='orange')
+
+plt.title("Histogram")
+
+plt.tight_layout()
+
+plt.show()
+
+# ============================================
+# G. SUBPLOT 3x3
+# ============================================
+
+plt.figure(figsize=(14,12))
+
+# 1
+plt.subplot(3,3,1)
+plt.plot(products, sales, marker='o')
+plt.title("Line")
+plt.xticks(rotation=45)
+
+# 2
+plt.subplot(3,3,2)
+plt.bar(products, sales, color='green')
+plt.title("Bar")
+plt.xticks(rotation=45)
+
+# 3
+plt.subplot(3,3,3)
+plt.scatter(sales, ratings, color='red')
+plt.title("Scatter")
+
+# 4
+plt.subplot(3,3,4)
+plt.hist(sales, color='purple')
+plt.title("Histogram")
+
+# 5
+plt.subplot(3,3,5)
+plt.boxplot(sales)
+plt.title("Box Plot")
+
+# 6
+plt.subplot(3,3,6)
+plt.plot(ratings, color='black')
+plt.title("Ratings")
+
+# 7
+plt.subplot(3,3,7)
+plt.bar(range(len(ratings)),
+        ratings,
+        color='pink')
+plt.title("Ratings Bar")
+
+# 8
+plt.subplot(3,3,8)
+plt.scatter(ratings,
+            sales,
+            color='brown')
+plt.title("Ratings vs Sales")
+
+# 9
+plt.subplot(3,3,9)
+plt.hist(ratings,
+         color='cyan')
+plt.title("Ratings Histogram")
+
+plt.tight_layout()
+
+plt.show()
+
+# ============================================
+# END OF PROGRAM
+# ============================================
+
+print("All Matplotlib charts executed successfully!")
